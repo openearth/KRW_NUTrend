@@ -52,11 +52,16 @@
     <v-navigation-drawer
       app
       clipped
+      class="right-panel"
       :permanent="$vuetify.breakpoint.mdAndUp"
       :temporary="$vuetify.breakpoint.smAndDown"
       right
       :width="rightDrawerWidth"
     >
+      <div
+        class="tour-step-results-anchor"
+        data-v-step="results"
+      />
       <v-container fluid>
         <v-row>
           <filter-data-form @reset-bounds="onResetBounds" />
@@ -64,14 +69,11 @@
 
         <app-divider />
 
-        <v-fade-transition mode="out-in">
-          <!-- TODO: the download button appears only after clicking on the map. Change that -->
-          <v-row v-if="csvRows.length">
-            <v-col>
-              <export-data :csv-rows="csvRows" />  
-            </v-col>
-          </v-row>
-        </v-fade-transition>
+        <v-row>
+          <v-col data-v-step="download">
+            <export-data :csv-rows="csvRows" />
+          </v-col>
+        </v-row>
 
         <v-fade-transition mode="out-in">
           <v-row v-if="activeMapLocation">
@@ -325,3 +327,18 @@
     },
   }
 </script>
+
+<style lang="scss">
+  .right-panel {
+    position: relative;
+  }
+
+  .tour-step-results-anchor {
+    position: absolute;
+    top: 60%;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+</style>

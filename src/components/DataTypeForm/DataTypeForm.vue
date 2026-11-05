@@ -1,5 +1,9 @@
 <template>
-  <v-container class="data-type-form" fluid>
+  <v-container
+    class="data-type-form"
+    fluid
+    data-v-step="data-type"
+  >
     <v-row>
       <v-col>
         <div class="text-body-1 pb-3">

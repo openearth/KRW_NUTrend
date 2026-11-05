@@ -14,82 +14,84 @@
         </div>
       </v-col>
     </v-row>
-    <v-row no-gutters>
-      <v-col>
-        <div class="text-body-1 pb-3">
-          Stroomgebied:
-        </div>
-        <v-select
-          v-model="selectedBasin"
-          :items="availableBasins"
-          :value="selectedBasin"
-          placeholder="selecteer gebied"
-          append-icon="mdi-chevron-down"
-          clearable
-          outlined
-          dense
-        />
-      </v-col>
-    </v-row>
+    <div data-v-step="geography">
+      <v-row no-gutters>
+        <v-col>
+          <div class="text-body-1 pb-3">
+            Stroomgebied:
+          </div>
+          <v-select
+            v-model="selectedBasin"
+            :items="availableBasins"
+            :value="selectedBasin"
+            placeholder="selecteer gebied"
+            append-icon="mdi-chevron-down"
+            clearable
+            outlined
+            dense
+          />
+        </v-col>
+      </v-row>
 
-    <v-row v-if="selectedBasinHasSubBasins" no-gutters>
-      <v-col>
-        <div class="text-body-1 pb-3">
-          Deelstroomgebied:
-        </div>
-        <v-select
-          v-model="selectedSubBasin"
-          :items="availableSubBasins"
-          :value="selectedSubBasin"
-          placeholder="selecteer gebied"
-          append-icon="mdi-chevron-down"
-          clearable
-          outlined
-          dense
-        />
-      </v-col>
-    </v-row>
+      <v-row v-if="selectedBasinHasSubBasins" no-gutters>
+        <v-col>
+          <div class="text-body-1 pb-3">
+            Deelstroomgebied:
+          </div>
+          <v-select
+            v-model="selectedSubBasin"
+            :items="availableSubBasins"
+            :value="selectedSubBasin"
+            placeholder="selecteer gebied"
+            append-icon="mdi-chevron-down"
+            clearable
+            outlined
+            dense
+          />
+        </v-col>
+      </v-row>
 
-    <v-row no-gutters>
-      <v-col>
-        <div class="text-body-1 pb-3">
-          Waterbeheerder:
-        </div>
-        <v-autocomplete
-          v-model="selectedWaterManager"
-          :items="availableWaterManagers"
-          :value="selectedWaterManager"
-          placeholder="zoek of selecteer beheerder"
-          no-data-text="Geen resultaten gevonden"
-          append-icon="mdi-chevron-down"
-          clearable
-          outlined
-          dense
-        />
-      </v-col>
-    </v-row>
+      <v-row no-gutters>
+        <v-col>
+          <div class="text-body-1 pb-3">
+            Waterbeheerder:
+          </div>
+          <v-autocomplete
+            v-model="selectedWaterManager"
+            :items="availableWaterManagers"
+            :value="selectedWaterManager"
+            placeholder="zoek of selecteer beheerder"
+            no-data-text="Geen resultaten gevonden"
+            append-icon="mdi-chevron-down"
+            clearable
+            outlined
+            dense
+          />
+        </v-col>
+      </v-row>
 
-    <v-row no-gutters>
-      <v-col>
-        <div v-if="selectedType==='trends'" class="text-body-1 pb-3">
-          Monitoringslocatie:
-        </div>
-        <div v-else class="text-body-1 pb-3">
-          Waterlichaam:
-        </div>
-        <v-autocomplete
-          v-model="selectedBodyOfWater"
-          :items="availableWaterBodies"
-          :value="selectedBodyOfWater"
-          placeholder="zoek of selecteer water"
-          no-data-text="Geen resultaten gevonden"
-          append-icon="mdi-chevron-down"
-          clearable
-          outlined
-          dense
-        />
-      </v-col>
-    </v-row>
+      <v-row no-gutters>
+        <v-col>
+          <div v-if="selectedType==='trends'" class="text-body-1 pb-3">
+            Monitoringslocatie:
+          </div>
+          <div v-else class="text-body-1 pb-3">
+            Waterlichaam:
+          </div>
+          <v-autocomplete
+            v-model="selectedBodyOfWater"
+            :items="availableWaterBodies"
+            :value="selectedBodyOfWater"
+            placeholder="zoek of selecteer water"
+            no-data-text="Geen resultaten gevonden"
+            append-icon="mdi-chevron-down"
+            clearable
+            outlined
+            dense
+          />
+        </v-col>
+      </v-row>
+    </div>
   </v-container>
 </template>
 

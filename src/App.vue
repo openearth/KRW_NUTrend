@@ -1,9 +1,14 @@
 <template>
   <app-shell header-title="KRW-NUTrend" @reset-bounds="onResetBounds">
+    <template slot="header-left">
+      <v-btn icon @click="onStartTour">
+        <v-icon>mdi-flag-outline</v-icon>
+      </v-btn>
+    </template>
     <template slot="header-right">
       <v-menu offset-y>
         <template #activator="{ on, attrs }">
-          <v-btn 
+          <v-btn
             text
             v-bind="attrs"
             v-on="on"
@@ -35,6 +40,7 @@
       :checkboxes="checkboxes"
       storage="local"
     />
+    <tour-manager ref="tourManager" />
     <v-fade-transition mode="out-in">
       <map-title v-if="activeMap" :title="activeMap.title " />
     </v-fade-transition>
@@ -45,43 +51,49 @@
         :title="legendTitle"
       />
     </v-fade-transition>
-    <mapbox-map
+    <div
       slot="map"
-      :access-token="accessToken"
+      class="map-tour-wrapper"
     >
-      <base-layer
-        v-if="availableBaseMap"
-        :options="availableBaseMap"
-        @base-layer-is-loaded="onBaseLayerIsLoaded"
+      <div
+        class="tour-step-map-anchor"
+        data-v-step="kaart"
       />
-      
-      <div v-if="baseLayerIsAvailable && activeMapLayer" :key="activeMapLayer.id">
-        <map-layer
-          :options="activeMapLayer"
+      <mapbox-map :access-token="accessToken">
+        <base-layer
+          v-if="availableBaseMap"
+          :options="availableBaseMap"
+          @base-layer-is-loaded="onBaseLayerIsLoaded"
         />
-        <map-controls v-if="activeMapLayer" :layer="activeMapLayer" />
-      </div>
-      <div v-if="activeDiffMapLayers.length">
-        <map-layer
-          v-for="layer in activeDiffMapLayers"
-          :key="layer.id" 
-          :options="layer"
-        /> 
-      </div>
-      <v-mapbox-scale-control :options="scaleBarOptions" />
       
-      <div v-if="activeDiffMapLayers.length">
-        <map-controls
-          v-for="layer in activeDiffMapLayers"
-          :key="layer.id" 
-          :layer="layer"
-        /> 
-      </div>
-      <map-controls-zoom
-        v-if="zoomBounds.length"
-        :bounds="zoomBounds"
-      />
-    </mapbox-map>
+        <div v-if="baseLayerIsAvailable && activeMapLayer" :key="activeMapLayer.id">
+          <map-layer
+            :options="activeMapLayer"
+          />
+          <map-controls v-if="activeMapLayer" :layer="activeMapLayer" />
+        </div>
+        <div v-if="activeDiffMapLayers.length">
+          <map-layer
+            v-for="layer in activeDiffMapLayers"
+            :key="layer.id" 
+            :options="layer"
+          /> 
+        </div>
+        <v-mapbox-scale-control :options="scaleBarOptions" />
+      
+        <div v-if="activeDiffMapLayers.length">
+          <map-controls
+            v-for="layer in activeDiffMapLayers"
+            :key="layer.id" 
+            :layer="layer"
+          /> 
+        </div>
+        <map-controls-zoom
+          v-if="zoomBounds.length"
+          :bounds="zoomBounds"
+        />
+      </mapbox-map>
+    </div>
   </app-shell>
 </template>
 
@@ -102,6 +114,7 @@
   import BaseLayer from '~/components/MapBoxLayer/BaseLayer'
   import MapLayer from '~/components/MapBoxLayer/MapLayer'
   import MapControlsZoom from '~/components/MapControls/MapControlsZoom'
+  import TourManager from '~/components/TourManager/TourManager'
   import reports from '~/config/reports.json'
 
   export default {
@@ -115,6 +128,7 @@
       BaseLayer,
       MapControlsZoom,
       MapLayer,
+      TourManager,
     },
     data: () => ({
       accessToken: process.env.VUE_APP_MAPBOX_TOKEN,
@@ -190,6 +204,27 @@
       onResetBounds(event) {
         this.zoomBounds = event
       },
+      onStartTour() {
+        this.$refs.tourManager.startTour()
+      },
     },
   }
 </script>
+
+<style lang="scss">
+  .map-tour-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tour-step-map-anchor {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,67 @@
+{
+  "options": {
+    "labels": {
+      "buttonSkip": "Tour overslaan",
+      "buttonPrevious": "Vorig",
+      "buttonNext": "Volgende",
+      "buttonStop": "Finish"
+    }
+  },
+  "steps": [
+    {
+      "target": "[data-v-step='header']",
+      "content": "Welkom op het KRW-NUTrend platform.",
+      "params": {
+        "placement": "bottom"
+      }
+    },
+    {
+      "target": "[data-v-step='data-type']",
+      "content": "Selecteer informatie, stof en jaar.",
+      "params": {
+        "placement": "right",
+        "enableScrolling": false
+      }
+    },
+    {
+      "target": "[data-v-step='geography']",
+      "content": "Filter indien nodig op geografische locatie.",
+      "params": {
+        "placement": "left",
+        "enableScrolling": false
+      }
+    },
+    {
+      "target": "[data-v-step='kaart']",
+      "content": "Klik op een locatie.",
+      "params": {
+        "placement": "bottom",
+        "enableScrolling": false
+      }
+    },
+    {
+      "target": "[data-v-step='results']",
+      "content": "Inspecteer de resultaten.",
+      "params": {
+        "placement": "left",
+        "enableScrolling": false
+      }
+    },
+    {
+      "target": "[data-v-step='download']",
+      "content": "Resultaten downloaden.",
+      "params": {
+        "placement": "left",
+        "enableScrolling": false
+      }
+    },
+    {
+      "target": "[data-v-step='header']",
+      "content": "Kijk hier voor meer informatie.",
+      "params": {
+        "placement": "bottom-end",
+        "enableScrolling": false
+      }
+    }
+  ]
+}

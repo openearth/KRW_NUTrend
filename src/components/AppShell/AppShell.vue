@@ -1,9 +1,13 @@
 <template>
   <v-app>
     <app-header
+      data-v-step="header"
       :title="headerTitle"
       :theme="theme"
     >
+      <template slot="left">
+        <slot name="header-left" />
+      </template>
       <template slot="right">
         <slot name="header-right" />
       </template>

@@ -4,6 +4,8 @@ These JSON configuration files contain placeholders that are replaced with envir
 
 For detailed instructions on altering `services.template.json` (adding layers, charts, legends, etc.), see [SERVICES_TEMPLATE_README.md](./SERVICES_TEMPLATE_README.md).
 
+`tour.json` configures the guided product tour (button labels and steps). Edit it directly; it is not processed by `process-config.js`.
+
 ## Placeholders
 
 - `${VUE_APP_API_ENDPOINT}` - Replaced with the API endpoint URL (e.g., `https://krw-nutrend.avi.deltares.nl`)

@@ -6,6 +6,8 @@
     :dark="theme === 'dark'"
     width="100%"
   >
+    <slot name="left" />
+
     <v-toolbar-title v-if="title">
       {{ title }}
     </v-toolbar-title>
