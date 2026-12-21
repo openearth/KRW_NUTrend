@@ -1852,6 +1852,240 @@
             }
           }
         ]
+      },
+      {
+        "id": "chlfa",
+        "name": "Chlorofyl-a",
+        "services": [
+          {
+            "id": "krw-wl-chlfa-jaargem",
+            "name": "Jaargemiddelde (µg/l)",
+            "data": {},
+            "url": null,
+            "legendGraphicId": "CHLFa Jaargemiddeld (mg/l) NL",
+            "legendPrefix": "Meetjaar",
+            "charts": {
+              "scatter": {
+                "monitoring": [
+                  {
+                    "filterId": "krw-wl-gr-chlfa",
+                    "parameterIds": "CHLFa",
+                    "moduleInstanceIds": "Import_KRW_waterbeheerders_CSV",
+                    "qualifierIds": "HH_5",
+                    "startTime": "1980-01-01T00:00:00Z",
+                    "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z"
+                  }
+                ],
+                "meetnet": [
+                  {
+                    "filterId": "krw-wl-gr-chlfa",
+                    "parameterIds": "CHLFa",
+                    "moduleInstanceIds": "Import_KRW_waterbeheerders_CSV",
+                    "qualifierIds": "HH_5",
+                    "startTime": "1980-01-01T00:00:00Z",
+                    "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z"
+                  }
+                ]
+              },
+              "lines": [
+                {
+                  "filterId": "krw-wl-gr-chlfa",
+                  "parameterIds": "CHLFa",
+                  "moduleInstanceIds": "SamenvoegenMeetdata_CHLFa",
+                  "qualifierIds": "BE_yearmean",
+                  "startTime": "1980-01-01T00:00:00Z",
+                  "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z",
+                  "timeStepId": "een.jaar",
+                  "showStatistics": "true",
+                  "seriesDetails": {
+                    "name": "Jaargemiddelde",
+                    "color": "cyan"
+                  }
+                },
+                {
+                  "filterId": "krw-wl-gr-chlfa",
+                  "parameterIds": "CHLFa",
+                  "moduleInstanceIds": "SamenvoegenMeetdata_CHLFa",
+                  "qualifierIds": "BE_summermean",
+                  "startTime": "1980-01-01T00:00:00Z",
+                  "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z",
+                  "timeStepId": "een.jaar",
+                  "showStatistics": "true",
+                  "seriesDetails": {
+                    "name": "Zomergemiddelde",
+                    "color": "magenta"
+                  }
+                },
+                {
+                  "filterId": "krw-wl-gr-chlfa",
+                  "parameterIds": "CHLFa",
+                  "moduleInstanceIds": "SamenvoegenMeetdata_CHLFa",
+                  "qualifierIds": "BE_wintermean",
+                  "startTime": "1980-01-01T00:00:00Z",
+                  "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z",
+                  "timeStepId": "een.jaar",
+                  "showStatistics": "true",
+                  "seriesDetails": {
+                    "name": "Wintergemiddelde",
+                    "color": "blue"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "krw-wl-chlfa-zomergem",
+            "name": "Zomergemiddelde (µg/l)",
+            "data": {},
+            "url": null,
+            "legendGraphicId": "CHLFa Zomergemiddeld (mg/l) NL",
+            "legendPrefix": "Meetjaar",
+            "charts": {
+              "scatter": {
+                "monitoring": [
+                  {
+                    "filterId": "krw-wl-gr-chlfa",
+                    "parameterIds": "CHLFa",
+                    "moduleInstanceIds": "Import_KRW_waterbeheerders_CSV",
+                    "qualifierIds": "HH_5",
+                    "startTime": "1980-01-01T00:00:00Z",
+                    "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z"
+                  }
+                ],
+                "meetnet": [
+                  {
+                    "filterId": "krw-wl-gr-chlfa",
+                    "parameterIds": "CHLFa",
+                    "moduleInstanceIds": "Import_KRW_waterbeheerders_CSV",
+                    "qualifierIds": "HH_5",
+                    "startTime": "1980-01-01T00:00:00Z",
+                    "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z"
+                  }
+                ]
+              },
+              "lines": [
+                {
+                  "filterId": "krw-wl-gr-chlfa",
+                  "parameterIds": "CHLFa",
+                  "moduleInstanceIds": "SamenvoegenMeetdata_CHLFa",
+                  "qualifierIds": "BE_yearmean",
+                  "startTime": "1980-01-01T00:00:00Z",
+                  "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z",
+                  "timeStepId": "een.jaar",
+                  "showStatistics": "true",
+                  "seriesDetails": {
+                    "name": "Jaargemiddelde",
+                    "color": "cyan"
+                  }
+                },
+                {
+                  "filterId": "krw-wl-gr-chlfa",
+                  "parameterIds": "CHLFa",
+                  "moduleInstanceIds": "SamenvoegenMeetdata_CHLFa",
+                  "qualifierIds": "BE_summermean",
+                  "startTime": "1980-01-01T00:00:00Z",
+                  "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z",
+                  "timeStepId": "een.jaar",
+                  "showStatistics": "true",
+                  "seriesDetails": {
+                    "name": "Zomergemiddelde",
+                    "color": "magenta"
+                  }
+                },
+                {
+                  "filterId": "krw-wl-gr-chlfa",
+                  "parameterIds": "CHLFa",
+                  "moduleInstanceIds": "SamenvoegenMeetdata_CHLFa",
+                  "qualifierIds": "BE_wintermean",
+                  "startTime": "1980-01-01T00:00:00Z",
+                  "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z",
+                  "timeStepId": "een.jaar",
+                  "showStatistics": "true",
+                  "seriesDetails": {
+                    "name": "Wintergemiddelde",
+                    "color": "blue"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "krw-wl-chlfa-wintergem",
+            "name": "Wintergemiddelde (µg/l)",
+            "data": {},
+            "url": null,
+            "legendGraphicId": "CHLFa Wintergemiddeld (mg/l) NL",
+            "legendPrefix": "Meetjaar",
+            "charts": {
+              "scatter": {
+                "monitoring": [
+                  {
+                    "filterId": "krw-wl-gr-chlfa",
+                    "parameterIds": "CHLFa",
+                    "moduleInstanceIds": "Import_KRW_waterbeheerders_CSV",
+                    "qualifierIds": "HH_5",
+                    "startTime": "1980-01-01T00:00:00Z",
+                    "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z"
+                  }
+                ],
+                "meetnet": [
+                  {
+                    "filterId": "krw-wl-gr-chlfa",
+                    "parameterIds": "CHLFa",
+                    "moduleInstanceIds": "Import_KRW_waterbeheerders_CSV",
+                    "qualifierIds": "HH_5",
+                    "startTime": "1980-01-01T00:00:00Z",
+                    "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z"
+                  }
+                ]
+              },
+              "lines": [
+                {
+                  "filterId": "krw-wl-gr-chlfa",
+                  "parameterIds": "CHLFa",
+                  "moduleInstanceIds": "SamenvoegenMeetdata_CHLFa",
+                  "qualifierIds": "BE_yearmean",
+                  "startTime": "1980-01-01T00:00:00Z",
+                  "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z",
+                  "timeStepId": "een.jaar",
+                  "showStatistics": "true",
+                  "seriesDetails": {
+                    "name": "Jaargemiddelde",
+                    "color": "cyan"
+                  }
+                },
+                {
+                  "filterId": "krw-wl-gr-chlfa",
+                  "parameterIds": "CHLFa",
+                  "moduleInstanceIds": "SamenvoegenMeetdata_CHLFa",
+                  "qualifierIds": "BE_summermean",
+                  "startTime": "1980-01-01T00:00:00Z",
+                  "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z",
+                  "timeStepId": "een.jaar",
+                  "showStatistics": "true",
+                  "seriesDetails": {
+                    "name": "Zomergemiddelde",
+                    "color": "magenta"
+                  }
+                },
+                {
+                  "filterId": "krw-wl-gr-chlfa",
+                  "parameterIds": "CHLFa",
+                  "moduleInstanceIds": "SamenvoegenMeetdata_CHLFa",
+                  "qualifierIds": "BE_wintermean",
+                  "startTime": "1980-01-01T00:00:00Z",
+                  "endTime": "${VUE_APP_END_YEAR}-01-01T00:00:00Z",
+                  "timeStepId": "een.jaar",
+                  "showStatistics": "true",
+                  "seriesDetails": {
+                    "name": "Wintergemiddelde",
+                    "color": "blue"
+                  }
+                }
+              ]
+            }
+          }
+        ]
       }
     ]
   }

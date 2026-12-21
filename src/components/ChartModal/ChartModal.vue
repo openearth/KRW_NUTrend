@@ -290,14 +290,18 @@
             :this.selectedParticle === 'din' ? 'DIN'
               :this.selectedParticle ==='nh4' ? 'Ammonium'
                 :this.selectedParticle ==='no3' ? 'Nitraat'
-                  :null
+                  :this.selectedParticle ==='chlfa' ? 'Chlorofyl-a'
+                    :null
         return title
       },
+      concentrationUnit() {
+        return this.selectedParticle === 'chlfa' ? 'µg/l' : 'mg/l'
+      },
       scatterChartTitle() {
-        return `${ this.titleParticle } ${ this.title } (KRW monitoringslocatie in mg/l)`
+        return `${ this.titleParticle } ${ this.title } (KRW monitoringslocatie in ${ this.concentrationUnit })`
       },
       lineChartTitle() {
-        return `${ this.titleParticle } ${ this.title } (mg/l)`
+        return `${ this.titleParticle } ${ this.title } (${ this.concentrationUnit })`
       },
       dotsChartTitle() {
         return `${ this.titleParticle } ${ this.title } (Toetsing)`
